@@ -1,0 +1,212 @@
+# AI Trading Swarm - System Configuration
+# Optimized for: Intel Ultra 9 285K, RTX 5070 Ti, 64GB RAM, Ubuntu 22.04 WSL
+
+hardware:
+  cpu:
+    model: "Intel Ultra 9 285K"
+    cores: 24
+    threads: 24
+    optimizations:
+      use_multiprocessing: true
+      num_workers: 16
+  
+  gpu:
+    model: "RTX 5070 Ti"
+    vram: 16384
+    cuda_cores: 6144
+    optimizations:
+      memory_fraction: 0.85
+      allow_growth: true
+      mixed_precision: true
+  
+  memory:
+    total: 65536
+    cache_size: 8192
+
+llm_config:
+  models:
+    sentiment_agent:
+      model_name: "llama3.1:70b-instruct-q4_K_M"
+      base_url: "http://localhost:11434"
+      temperature: 0.1
+      max_tokens: 2048
+      timeout: 30
+      gpu_layers: 35
+    
+    technical_agent:
+      model_name: "qwen2.5:32b-instruct"
+      base_url: "http://localhost:11434"
+      temperature: 0.2
+      max_tokens: 1536
+      timeout: 25
+      gpu_layers: 28
+    
+    risk_agent:
+      model_name: "mixtral:8x7b-instruct-v0.1-q4_K_M"
+      base_url: "http://localhost:11434"
+      temperature: 0.05
+      max_tokens: 1024
+      timeout: 20
+      gpu_layers: 25
+    
+    correlation_agent:
+      model_name: "qwen2.5:14b-instruct-q5_K_M"
+      base_url: "http://localhost:11434"
+      temperature: 0.15
+      max_tokens: 1280
+      timeout: 15
+      gpu_layers: 20
+    
+    decision_agent:
+      model_name: "phi4:latest"
+      base_url: "http://localhost:11434"
+      temperature: 0.3
+      max_tokens: 512
+      timeout: 10
+      gpu_layers: 15
+    
+    strategy_developer_agent:
+      model_name: "llama3.1:70b-instruct-q4_K_M"
+      base_url: "http://localhost:11434"
+      temperature: 0.4
+      max_tokens: 4096
+      timeout: 60
+      gpu_layers: 35
+  
+  gpu_optimization:
+    cuda_visible_devices: "0"
+    gpu_memory_fraction: 0.8
+    max_batch_size: 4
+    cache_size: 1024
+
+trading_config:
+  max_position_size: 0.1
+  max_daily_loss: 0.05
+  max_concentration: 0.3
+  kelly_multiplier: 0.25
+  min_position_size: 0.01
+  max_volatility: 0.5
+  
+  exchanges:
+    binance:
+      enabled: true
+      api_key: ""
+      secret: ""
+      sandbox: true
+      rate_limit: 1200
+      markets: ["spot", "future"]
+    
+    coinbasepro:
+      enabled: true
+      api_key: ""
+      secret: ""
+      password: ""
+      sandbox: true
+  
+  active_pairs:
+    - symbol: "BTC/USDT"
+      timeframe: "15m"
+      exchange: "binance"
+      enabled: true
+      strategies: ["breakout", "mean_reversion", "momentum"]
+    
+    - symbol: "ETH/USDT"
+      timeframe: "1h"
+      exchange: "binance"
+      enabled: true
+      strategies: ["trend_follow", "volatility"]
+    
+    - symbol: "ADA/USDT"
+      timeframe: "4h"
+      exchange: "binance"
+      enabled: true
+      strategies: ["breakout", "momentum"]
+
+backtest_config:
+  validation_criteria:
+    min_win_rate: 0.45
+    max_drawdown: 0.20
+    min_sharpe_ratio: 0.5
+    min_profit_factor: 1.1
+    min_consistency_score: 0.7
+    min_trades: 100
+    min_cagr: 0.15
+  
+  data_sources:
+    binance:
+      timeframes: ["1m", "5m", "15m", "1h", "4h", "1d"]
+      pairs: ["BTC/USDT", "ETH/USDT", "ADA/USDT", "DOT/USDT", "SOL/USDT"]
+  
+  nautilus_config:
+    trader_id: "AI_SWARM_BACKTEST"
+    cache_size: 10000
+    buffer_size: 10000
+  
+  freqtrade_config:
+    max_open_trades: 10
+    stake_currency: "USDT"
+    stake_amount: 100
+    timeframe: "15m"
+
+strategy_lab:
+  lab_path: "./strategy_lab"
+  max_concurrent_backtests: 4
+  backtest_timeout: 300  # seconds
+  
+  promotion_rules:
+    lab_to_paper:
+      min_sharpe: 1.5
+      max_drawdown: 0.15
+      min_trades: 100
+      min_profit_factor: 1.2
+      min_win_rate: 0.5
+    
+    paper_to_live:
+      paper_trading_days: 30
+      performance_tolerance: 0.1  # 10% deviation allowed
+      min_paper_sharpe: 1.0
+  
+  strategy_generation:
+    max_strategies_per_cycle: 5
+    parameter_mutation_rate: 0.1
+    crossover_probability: 0.3
+    
+  risk_limits:
+    max_strategies_per_pair: 5
+    max_total_strategies: 20
+    max_strategy_allocation: 0.05  # 5% of portfolio per strategy
+
+dashboard:
+  host: "localhost"
+  port: 8080
+  refresh_rate: 5  # seconds
+  
+  charts:
+    show_real_time_data: true
+    show_strategy_performance: true
+    show_risk_metrics: true
+    show_agent_consensus: true
+  
+  alerts:
+    enable_email: false
+    enable_webhook: true
+    webhook_url: ""
+
+logging:
+  level: "INFO"
+  file_level: "DEBUG"
+  console_level: "INFO"
+  max_log_size: "10MB"
+  backup_count: 5
+
+database:
+  type: "sqlite"
+  path: "./data/trading_swarm.db"
+  
+  tables:
+    strategies: "strategies"
+    backtests: "backtests"
+    trades: "trades"
+    performance: "performance"
+    market_data: "market_data"
+    agent_consensus: "agent_consensus"

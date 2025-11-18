@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trading Swarm - Complete System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .hero-section {
+            padding: 100px 0;
+            text-align: center;
+        }
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+        .code-block {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .architecture-diagram {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            color: #ffd700 !important;
+        }
+        .btn-primary {
+            background: #ffd700;
+            border-color: #ffd700;
+            color: #333;
+            font-weight: bold;
+        }
+        .btn-primary:hover {
+            background: #ffed4a;
+            border-color: #ffed4a;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .architecture-layer {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 10px 0;
+            border-left: 4px solid #ffd700;
+        }
+        .file-tree {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .installation-step {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #28a745;
+        }
+        .warning-box {
+            background: rgba(255, 193, 7, 0.2);
+            border: 1px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-robot"></i> AI Trading Swarm</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#overview">Overview</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#architecture">Architecture</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#installation">Installation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#usage">Usage</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#documentation">Documentation</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-3 mb-4">AI Trading Swarm</h1>
+            <p class="lead mb-5">Complete AI-Powered Cryptocurrency Trading System with Strategy Lab</p>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <p class="mb-4">A sophisticated multi-agent AI system that transforms from a simple signal generator into a full-fledged Strategy Lab, featuring automated strategy development, comprehensive backtesting, and intelligent risk management.</p>
+                </div>
+            </div>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="#installation" class="btn btn-primary btn-lg"><i class="fas fa-download"></i> Get Started</a>
+                <a href="docs/ARCHITECTURE.md" class="btn btn-outline-light btn-lg"><i class="fas fa-book"></i> Documentation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Overview -->
+    <section id="overview" class="py-5">
+        <div class="container">
+            <h2 class="section-title">System Overview</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="lead">The AI Trading Swarm represents a complete transformation from basic signal generation to sophisticated algorithmic trading laboratory. The system leverages multiple LLM agents, advanced backtesting engines, and intelligent risk management to create a production-ready trading platform.</p>
+                    
+                    <h4 class="mt-4 mb-3">Key Achievements</h4>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check-circle text-success me-2"></i>Multi-Agent AI System with 6 specialized agents</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i>Complete Strategy Lab with lifecycle management</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i>Multi-pair trading with portfolio orchestration</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i>Real-time dashboard with comprehensive metrics</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i>Enterprise-grade architecture and documentation</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <div class="architecture-diagram">
+                        <h4 class="mb-3">System Architecture</h4>
+                        <div class="architecture-layer">
+                            <strong>📊 Dashboard Layer</strong><br>
+                            Web UI, Charts, Metrics, Monitoring
+                        </div>
+                        <div class="architecture-layer">
+                            <strong>🤖 Application Layer</strong><br>
+                            Multi-Pair Manager, Strategy Lab, AI Agents
+                        </div>
+                        <div class="architecture-layer">
+                            <strong>📈 Domain Layer</strong><br>
+                            Strategy Registry, Backtesting, Risk Management
+                        </div>
+                        <div class="architecture-layer">
+                            <strong>🔧 Infrastructure Layer</strong><br>
+                            Ollama, Redis, PostgreSQL, Exchange APIs
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Core Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon"><i class="fas fa-brain"></i></div>
+                    <h4>AI-Powered Decision Making</h4>
+                    <p>6 specialized LLM agents work together to analyze market sentiment, technical indicators, risk factors, and correlations to make intelligent trading decisions.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="icon"><i class="fas fa-flask"></i></div>
+                    <h4>Strategy Lab</h4>
+                    <p>Complete strategy lifecycle management from AI-generated ideas through rigorous backtesting to live trading deployment.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="icon"><i class="fas fa-chart-line"></i></div>
+                    <h4>Multi-Pair Trading</h4>
+                    <p>Sophisticated portfolio orchestration across multiple cryptocurrency pairs with dynamic risk management and intelligent allocation.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <h4>Real-time Dashboard</h4>
+                    <p>Interactive web dashboard providing comprehensive monitoring of portfolio performance, strategy metrics, and AI agent consensus.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>Advanced Risk Management</h4>
+                    <p>Kelly criterion position sizing, volatility adjustment, correlation-based risk scaling, and comprehensive portfolio risk controls.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="icon"><i class="fas fa-history"></i></div>
+                    <h4>Multi-Platform Backtesting</h4>
+                    <p>Validate strategies across Nautilus Trader, Freqtrade, and custom engines with comprehensive performance metrics and cross-validation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Details -->
+    <section id="architecture" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Technical Architecture</h2>
+            <div class="row">
+                <div class="col-md-8">
+                    <h4 class="mb-3">AI Agent System</h4>
+                    <div class="code-block">
+Agent Pipeline:
+Market Data → SentimentAgent → TechnicalAgent → RiskAgent → CorrelationAgent
+     ↓
+Consensus Engine → DecisionAgent → Final Trading Decision
+     ↓
+StrategyDeveloperAgent → New Strategy Ideas → Strategy Lab
+                    </div>
+                    
+                    <h4 class="mb-3 mt-4">Strategy Lifecycle</h4>
+                    <div class="code-block">
+Strategy Development → Lab Testing → Paper Trading → Live Trading
+     ↓                    ↓              ↓              ↓
+AI Generation      Validation    Performance    Monitoring
+     ↓                    ↓              ↓              ↓
+Parameter Opt.    Backtesting   Review        Management
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h4 class="mb-3">Technology Stack</h4>
+                    <ul class="list-unstyled">
+                        <li><i class="fab fa-python text-primary me-2"></i><strong>Python 3.9+</strong></li>
+                        <li><i class="fas fa-brain text-success me-2"></i><strong>PyTorch</strong> - Deep Learning</li>
+                        <li><i class="fas fa-robot text-warning me-2"></i><strong>Ollama</strong> - Local LLMs</li>
+                        <li><i class="fas fa-database text-info me-2"></i><strong>SQLite</strong> - Data Storage</li>
+                        <li><i class="fas fa-memory text-danger me-2"></i><strong>Redis</strong> - Caching</li>
+                        <li><i class="fas fa-chart-bar text-primary me-2"></i><strong>Plotly</strong> - Visualization</li>
+                        <li><i class="fas fa-tachometer-alt text-success me-2"></i><strong>Dash</strong> - Dashboard</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation -->
+    <section id="installation" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Installation</h2>
+            
+            <div class="warning-box">
+                <h5><i class="fas fa-exclamation-triangle me-2"></i>System Requirements</h5>
+                <ul class="mb-0">
+                    <li><strong>Operating System:</strong> Ubuntu 22.04 or WSL2</li>
+                    <li><strong>RAM:</strong> Minimum 16GB, Recommended 32GB+</li>
+                    <li><strong>Storage:</strong> 100GB+ available space</li>
+                    <li><strong>GPU:</strong> NVIDIA GPU recommended (RTX 5070 Ti or better)</li>
+                    <li><strong>Python:</strong> 3.9 or higher</li>
+                </ul>
+            </div>
+            
+            <h4 class="mb-4">Quick Installation</h4>
+            <div class="installation-step">
+                <h5>1. Clone the Repository</h5>
+                <div class="code-block">
+$ git clone https://github.com/yourusername/ai-trading-swarm.git
+$ cd ai-trading-swarm
+                </div>
+            </div>
+            
+            <div class="installation-step">
+                <h5>2. Run Installation Script</h5>
+                <div class="code-block">
+$ chmod +x install.sh
+$ ./install.sh
+                </div>
+                <p class="mt-2"><small>The installation script will automatically install all dependencies, set up the virtual environment, download LLM models, and configure the system.</small></p>
+            </div>
+            
+            <div class="installation-step">
+                <h5>3. Configure API Keys</h5>
+                <p>Edit <code>config/system_config.yaml</code> and add your exchange API keys:</p>
+                <div class="code-block">
+trading_config:
+  exchanges:
+    binance:
+      api_key: "YOUR_API_KEY"
+      secret: "YOUR_SECRET"
+      sandbox: true  # Set to false for live trading
+                </div>
+            </div>
+            
+            <h4 class="mb-4 mt-5">Alternative Installation Methods</h4>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="installation-step">
+                        <h5>Python Setup Script</h5>
+                        <div class="code-block">
+$ python setup.py
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="installation-step">
+                        <h5>Manual Installation</h5>
+                        <div class="code-block">
+$ python3 -m venv trading_env
+$ source trading_env/bin/activate
+$ pip install -r requirements.txt
+$ python setup.py
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Usage -->
+    <section id="usage" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Usage</h2>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <h4 class="mb-3">Starting the System</h4>
+                    <div class="installation-step">
+                        <h5>1. Activate Virtual Environment</h5>
+                        <div class="code-block">
+$ source trading_env/bin/activate
+                        </div>
+                    </div>
+                    
+                    <div class="installation-step">
+                        <h5>2. Start Trading System</h5>
+                        <div class="code-block">
+$ python main.py --mode paper
+
+# Or use startup script
+$ ./start_trading_swarm.sh
+                        </div>
+                    </div>
+                    
+                    <div class="installation-step">
+                        <h5>3. Access Dashboard</h5>
+                        <p>Open your browser and navigate to:</p>
+                        <div class="code-block">
+http://localhost:8080
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <h4 class="mb-3">Command Line Options</h4>
+                    <div class="code-block">
+Usage: python main.py [OPTIONS]
+
+Options:
+  --mode MODE      Trading mode: paper, live, backtest (default: paper)
+  --config CONFIG  Configuration file path
+  --no-dashboard   Run without dashboard
+  --help          Show this message and exit
+                    </div>
+                    
+                    <h5 class="mt-4">Example Commands</h5>
+                    <ul class="list-unstyled">
+                        <li><code>python main.py --mode paper</code> - Paper trading mode</li>
+                        <li><code>python main.py --mode live</code> - Live trading mode</li>
+                        <li><code>python main.py --mode backtest</code> - Backtest mode</li>
+                        <li><code>python main.py --no-dashboard</code> - Run without UI</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documentation -->
+    <section id="documentation" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Documentation</h2>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <h4 class="mb-3">Available Documentation</h4>
+                    <div class="list-group">
+                        <a href="README.md" class="list-group-item list-group-item-action bg-transparent text-white border-light">
+                            <i class="fas fa-book me-2"></i><strong>README.md</strong><br>
+                            <small>Complete system documentation and overview</small>
+                        </a>
+                        <a href="docs/ARCHITECTURE.md" class="list-group-item list-group-item-action bg-transparent text-white border-light">
+                            <i class="fas fa-sitemap me-2"></i><strong>Architecture Guide</strong><br>
+                            <small>Detailed technical architecture and design decisions</small>
+                        </a>
+                        <a href="SYSTEM_SUMMARY.md" class="list-group-item list-group-item-action bg-transparent text-white border-light">
+                            <i class="fas fa-file-alt me-2"></i><strong>System Summary</strong><br>
+                            <small>Comprehensive feature list and implementation details</small>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <h4 class="mb-3">Quick Reference</h4>
+                    <div class="feature-card">
+                        <h5><i class="fas fa-code me-2"></i>Strategy Development</h5>
+                        <p>Create custom trading strategies using the base strategy class.</p>
+                        <a href="strategies/base.py" class="btn btn-sm btn-outline-light">View Base Strategy</a>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h5><i class="fas fa-cog me-2"></i>Configuration</h5>
+                        <p>Customize system settings, trading parameters, and AI agent configurations.</p>
+                        <a href="config/system_config.yaml" class="btn btn-sm btn-outline-light">View Config</a>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h5><i class="fas fa-terminal me-2"></i>Installation</h5>
+                        <p>Automated installation script for Ubuntu/WSL systems with GPU support.</p>
+                        <a href="install.sh" class="btn btn-sm btn-outline-light">View Install Script</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-dark bg-opacity-50">
+        <div class="container text-center">
+            <p class="mb-2">Built with ❤️ for the algorithmic trading community</p>
+            <p class="mb-0"><small>© 2024 AI Trading Swarm. Licensed under MIT License.</small></p>
+            <div class="mt-3">
+                <a href="https://github.com/yourusername/ai-trading-swarm" class="text-light me-3">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="docs/ARCHITECTURE.md" class="text-light me-3">
+                    <i class="fas fa-book"></i> Documentation
+                </a>
+                <a href="README.md" class="text-light">
+                    <i class="fas fa-info-circle"></i> README
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe feature cards
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
